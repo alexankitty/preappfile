@@ -170,7 +170,7 @@ namespace PreappPartnersLib.FileSystems
             Parallel.ForEach(Entries, (entry =>
             {
                 if ( callback != null && !callback( entry ) ) return;
-                var unpackPath = Path.Combine(directoryPath, entry.Path);
+                var unpackPath = Path.Combine(directoryPath, entry.Path.Replace('\\', '/'));
                 var unpackDir = Path.GetDirectoryName(unpackPath);
                 Directory.CreateDirectory(unpackDir);
 
@@ -211,7 +211,7 @@ namespace PreappPartnersLib.FileSystems
             Parallel.ForEach(Directory.EnumerateFiles(directoryPath, "*", SearchOption.AllDirectories), (path =>
             {
                 if ( fileCallback != null && !fileCallback( path ) ) return;
-                var relativePath = path.Substring(path.IndexOf(directoryPath) + directoryPath.Length + 1);
+                var relativePath = path.Substring(path.IndexOf(directoryPath) + directoryPath.Length + 1).Replace('/', '\\');
                 var entry = new DwPackFileEntry(relativePath, File.OpenRead(path), compress);
 
                 lock ( syncLock )
@@ -224,8 +224,8 @@ namespace PreappPartnersLib.FileSystems
                         curPacSize = 0;
                     }
 
-                    fileIndex++;
                     cpk.Entries.Add(new CpkFileEntry(relativePath, (short)fileIndex, (short)pacIndex));
+                    fileIndex++;
                     pack.Entries.Add(entry);
                     curPacSize += DwPackEntry.SIZE + entry.CompressedSize;
                 }

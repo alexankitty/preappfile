@@ -161,6 +161,7 @@ namespace preappfile
                     return 1;
                 }
 
+                while ( packs.Count < pacIdx ) packs.Add( null );
                 packs.Add( pac );
             }
 
@@ -241,7 +242,7 @@ namespace preappfile
             var newPacIndex = options.PacIndex.GetValueOrDefault( cpk.Entries.Select( x => x.PacIndex ).Max() + 1 );
             var pacName = FormatPacName( $"{GetPacBaseNameFromCpkBaseName( cpkDir, cpkBaseName )}", newPacIndex );
 
-            Console.WriteLine( "Creating PAC: {pacName}" );
+            Console.WriteLine( $"Creating PAC: {pacName}" );
             var pacPath = Path.Combine( cpkDir, pacName );
 
             var pac = DwPackFile.Pack( options.InputPath, newPacIndex, options.Compress, ( e =>

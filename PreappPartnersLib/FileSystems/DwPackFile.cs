@@ -99,7 +99,7 @@ namespace PreappPartnersLib.FileSystems
             Parallel.ForEach(Entries, (entry =>
             {
                 if ( callback != null && !callback( entry ) ) return;
-                var unpackPath = Path.Combine(directoryPath, entry.Path);
+                var unpackPath = Path.Combine(directoryPath, entry.Path.Replace('\\', '/'));
                 var unpackDir = Path.GetDirectoryName(unpackPath);
                 Directory.CreateDirectory(unpackDir);
 
@@ -131,8 +131,10 @@ namespace PreappPartnersLib.FileSystems
             Parallel.ForEach( Directory.EnumerateFiles( directoryPath, "*", SearchOption.AllDirectories ), ( path =>
             {
                 if ( callback != null && !callback( path ) ) return;
-                var relativePath = path.Substring( path.IndexOf( directoryPath ) + directoryPath.Length + 1 );
-                Entries.Add( new DwPackFileEntry( relativePath, File.OpenRead( path ), compress ) );
+                var relativePath = path.Substring( path.IndexOf( directoryPath ) + directoryPath.Length + 1 ).Replace( '/', '\\' );
+                var entry = new DwPackFileEntry( relativePath, File.OpenRead( path ), compress );
+                lock ( Entries )
+                    Entries.Add( entry );
             }));
         }
 
