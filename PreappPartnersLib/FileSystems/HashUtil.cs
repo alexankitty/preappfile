@@ -221,15 +221,6 @@ namespace PreappPartnersLib.FileSystems
             byte* pathBufEnd; // ecx
             uint hash; // eax
             int length; // ecx
-            byte* pathNrm_1; // ebx
-            uint hash_1; // eax
-            uint hash_2; // ecx
-            uint hash_3; // edx
-            int i_1; // ebx
-            uint hash_4; // eax
-            uint hash_5; // ecx
-            uint hash_6; // edx
-            int length_1; // [esp+14h] [ebp-110h]
             byte* pathNrm = stackalloc byte[260]; // [esp+1Ch] [ebp-108h]
 
             Span<byte> pathBuf = stackalloc byte[260];
